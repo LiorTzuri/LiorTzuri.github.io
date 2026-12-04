@@ -18,28 +18,20 @@
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
   body{
-    margin:0;background:var(--ink);color:var(--paper);
+    margin:0;min-height:100vh;background:var(--ink);color:var(--paper);
     font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
     -webkit-font-smoothing:antialiased;
     overflow-x:hidden;
   }
-  main{max-width:820px;margin:0 auto;position:relative}
-
-  /* ---- 封面：整张图，底部溶进黑 ---- */
-  .hero{position:relative;margin:0;overflow:hidden;background:var(--ink)}
-  .hero img{display:block;width:100%;height:auto;filter:contrast(1.04)}
-  .hero::after{
-    content:"";position:absolute;left:0;right:0;bottom:0;height:14%;
-    background:linear-gradient(to bottom,rgba(10,10,10,0) 0%,rgba(10,10,10,.55) 55%,#0A0A0A 100%);
-  }
-  @media (min-width:700px){
-    .hero{height:80vh}
-    .hero img{height:100%;object-fit:cover;object-position:50% 0}
+  main{
+    max-width:820px;margin:0 auto;
+    min-height:100vh;min-height:100svh;
+    display:flex;flex-direction:column;
   }
 
   /* ---- 四字 ---- */
   .big{
-    margin:0;padding:clamp(22px,4.4vw,38px) var(--pad) 0;
+    margin:0;padding:clamp(58px,13vh,132px) var(--pad) 0;
     font-size:clamp(58px,21.2vw,158px);
     font-weight:900;line-height:.86;letter-spacing:-0.05em;
     white-space:nowrap;
@@ -50,16 +42,16 @@
     transition:transform .3s cubic-bezier(.2,.75,.2,1);
     -webkit-user-select:none;user-select:none;
   }
-  .big:active span:nth-child(odd){transform:translateY(-.07em)}
-  .big:active span:nth-child(even){transform:translateY(.07em)}
   .big span:nth-child(2){animation-delay:.07s}
   .big span:nth-child(3){animation-delay:.14s}
   .big span:nth-child(4){animation-delay:.21s}
+  .big:active span:nth-child(odd){transform:translateY(-.07em)}
+  .big:active span:nth-child(even){transform:translateY(.07em)}
   @keyframes rise{from{opacity:0;translate:0 .14em}to{opacity:1;translate:0 0}}
 
   /* ---- 滚动条 ---- */
   .band{
-    margin-top:clamp(46px,6.4vw,66px);
+    margin-top:auto;
     border-top:1px solid var(--line);border-bottom:1px solid var(--line);
     overflow:hidden;
   }
@@ -68,7 +60,7 @@
   @keyframes run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
   /* ---- 落款 ---- */
-  .sign{display:flex;justify-content:space-between;align-items:baseline;padding:clamp(24px,5vw,38px) var(--pad) 0}
+  .sign{display:flex;justify-content:space-between;align-items:baseline;margin-top:0;padding:clamp(24px,5vw,38px) var(--pad) 0}
   .sign .n{font-size:14px;font-weight:600;letter-spacing:.2em}
   .sign .s{font-size:10.5px;letter-spacing:.2em;color:var(--dim)}
 
@@ -94,10 +86,6 @@
 <body>
 <main>
 
-  <figure class="hero">
-    <img src="hero.jpg" alt="">
-  </figure>
-
   <h1 class="big" aria-label="咕咕嘎嘎"><span>咕</span><span>咕</span><span>嘎</span><span>嘎</span></h1>
 
   <div class="band" aria-hidden="true">
@@ -122,4 +110,3 @@
 </main>
 </body>
 </html>
-
