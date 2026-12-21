@@ -1,0 +1,20 @@
+{
+  "name": "适情雅趣 · 残局对弈拆解器",
+  "short_name": "适情雅趣",
+  "description": "《适情雅趣》古谱残局对弈拆解器：549局，含Pikafish谱库拆解、自由探索、双人手动走子与局势图。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0d1c1f",
+  "theme_color": "#122527",
+  "categories": ["games", "education"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any"}
+  ]
+}
