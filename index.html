@@ -27,8 +27,8 @@
       }catch(e){clearTimeout(timer);}
     }
     if(!html){fail();return;}
+    if("serviceWorker" in navigator){try{navigator.serviceWorker.register("/sw.js",{scope:"/"}).catch(function(){});}catch(e){}}
     document.open();document.write(html);document.close();
-    if("serviceWorker" in navigator){try{await navigator.serviceWorker.register("/sw.js",{scope:"/"});}catch(e){}}
   }
   if(window.Promise&&window.fetch&&window.TextDecoder){
     boot();
