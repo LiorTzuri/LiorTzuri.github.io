@@ -8,7 +8,7 @@
 
 整份合集约 9.5 MB（内嵌应用以 gzip 压缩存放）。为避免直接从 GitHub Pages 下载大文件，首页沿用本站旧版的「微型引导页 + jsDelivr 镜像」方案：
 
-1. `index.html` 是约 5 KB 的引导页，立即显示墨绿底的开机等待画面。
+1. `index.html` 是约 8 KB 的引导页，立即显示墨绿底的开机等待画面。
 2. 引导页依次尝试 jsDelivr 的 gcore、testingcf、fastly、cdn 四个镜像，取回固定提交版本的 `duiyi.html`；四个镜像都不可用时自动回退到本站同源的 `duiyi.html`。
 3. 取回后在原地址用 `document.write` 展开合集，浏览器地址仍是 `https://liortzuri.github.io/`。三个内嵌应用在点击进入时用浏览器内置的 `DecompressionStream` 解压，无需联网。
 4. 不支持流式解压的旧浏览器会自动跳转到 `offline.html`（未压缩的单文件完整版，约 31.6 MB）。
