@@ -1,54 +1,26 @@
-/* 适情雅趣 · PWA shell / CDN asset cache.
- * GitHub Pages only hosts a tiny loader; the app, fonts and scores arrive through fast CDN mirrors.
- * Bump CACHE when publishing a new shell or font build. */
+/* 旧版「适情雅趣」渐进式应用的缓存清理 Service Worker。
+ * 新版首页「对弈三卷」是单文件静态页，不注册 Service Worker，也不依赖任何缓存。
+ * 这个脚本只负责：清除旧版 sqyq-progressive-* 缓存、解除旧注册，并让仍被旧缓存接管的页面重新载入新版首页。 */
 "use strict";
-const CACHE = "sqyq-progressive-20261222-v2";
-const MIRROR_PATH = "/gh/LiorTzuri/LiorTzuri.github.io@main/";
-const MIRRORS = new Set([
-  "https://gcore.jsdelivr.net",
-  "https://testingcf.jsdelivr.net",
-  "https://fastly.jsdelivr.net",
-  "https://cdn.jsdelivr.net"
-]);
-const SHELL = ["./", "./manifest.json"];
-self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()));
-});
+self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith("sqyq-progressive-") && k !== CACHE).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
-});
-self.addEventListener("fetch", (event) => {
-  const req = event.request;
-  if (req.method !== "GET") return;
-  const url = new URL(req.url);
-  // The tiny GitHub Pages loader: instant from cache, refreshed quietly in the background.
-  if (req.mode === "navigate" && url.origin === self.location.origin) {
-    event.respondWith((async () => {
-      const cache = await caches.open(CACHE);
-      const cached = await cache.match("./");
-      const refresh = fetch(req).then((r) => { if (r && r.ok) cache.put("./", r.clone()); return r; }).catch(() => null);
-      if (cached) { event.waitUntil(refresh); return cached; }
-      const fresh = await refresh;
-      return fresh || new Response("暂时无法载入。", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } });
-    })());
-    return;
-  }
-  // App, fonts and on-demand scores on the jsDelivr mirrors: cache-first, then remember fresh copies.
-  if (MIRRORS.has(url.origin) && url.pathname.includes(MIRROR_PATH)) {
-    event.respondWith((async () => {
-      const cache = await caches.open(CACHE);
-      const hit = await cache.match(req, { ignoreVary: true });
-      if (hit) return hit;
-      try {
-        const fresh = await fetch(req);
-        if (fresh && fresh.ok) await cache.put(req, fresh.clone());
-        return fresh;
-      } catch (e) {
-        return new Response("", { status: 504 });
+  event.waitUntil((async () => {
+    try {
+      const keys = await caches.keys();
+      await Promise.all(keys.filter((k) => k.startsWith("sqyq-progressive-")).map((k) => caches.delete(k)));
+    } catch (e) {}
+    try { await self.clients.claim(); } catch (e) {}
+    try {
+      const clients = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+      for (const client of clients) {
+        try {
+          const url = new URL(client.url);
+          if (url.origin !== self.location.origin) continue;
+          url.searchParams.set("v", "20261223-duiyi");
+          client.navigate(url.href).catch(() => {});
+        } catch (e) {}
       }
-    })());
-  }
+    } catch (e) {}
+    try { await self.registration.unregister(); } catch (e) {}
+  })());
 });
